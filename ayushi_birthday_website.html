@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ayushi!</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #0a0012;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Stars background */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.3); }
+  }
+
+  /* Floating petals */
+  .petal {
+    position: fixed;
+    width: 8px; height: 8px;
+    border-radius: 50% 0 50% 0;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 1;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Hero section */
+  .hero {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .crown {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #ffd700);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+  }
+
+  .birthday-tag {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #ff9de2;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+
+  .main-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #ff9de2 0%, #ffcf77 40%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.6s;
+    margin-bottom: 0.3rem;
+  }
+
+  .sub-name {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: #c4b5fd;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.9s;
+    margin-bottom: 2rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .divider {
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff9de2, #ffcf77, transparent);
+    margin: 0 auto 2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.1s;
+  }
+
+  .wish-text {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: #e2d9f3;
+    max-width: 600px;
+    line-height: 1.9;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.3s;
+    margin-bottom: 3rem;
+  }
+
+  /* Glowing orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+    animation: drift ease-in-out infinite;
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0); }
+    33% { transform: translate(30px, -20px); }
+    66% { transform: translate(-20px, 30px); }
+  }
+
+  /* Cards section */
+  .cards-section {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    max-width: 900px;
+    margin: 0 auto 4rem;
+    padding: 0 2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.6s;
+  }
+
+  .wish-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 1.75rem 1.5rem;
+    backdrop-filter: blur(12px);
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    cursor: default;
+  }
+
+  .wish-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255,157,226,0.4);
+    background: rgba(255,157,226,0.08);
+  }
+
+  .card-emoji {
+    font-size: 2.2rem;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ff9de2;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-text {
+    font-size: 0.88rem;
+    color: #c4b5fd;
+    line-height: 1.65;
+  }
+
+  /* Cake section */
+  .cake-section {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem 2rem 4rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 2s;
+  }
+
+  .cake-svg {
+    display: block;
+    margin: 0 auto 2rem;
+    filter: drop-shadow(0 0 30px rgba(255,157,226,0.4));
+    animation: cakeGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes cakeGlow {
+    0%, 100% { filter: drop-shadow(0 0 20px rgba(255,157,226,0.3)); }
+    50% { filter: drop-shadow(0 0 45px rgba(255,207,119,0.5)); }
+  }
+
+  /* Confetti burst */
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 8px; height: 8px;
+    top: -10px;
+    animation: confettiFall linear forwards;
+    border-radius: 2px;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotateZ(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotateZ(720deg); opacity: 0; }
+  }
+
+  /* Birthday message ribbon */
+  .ribbon-msg {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    color: #ffcf77;
+    text-align: center;
+    padding: 1rem 2rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 10;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 2.3s;
+    text-shadow: 0 0 30px rgba(255,207,119,0.5);
+  }
+
+  /* Footer */
+  .footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.8rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 2.5s;
+  }
+
+  .heart-pulse {
+    display: inline-block;
+    color: #ff6b9d;
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+  }
+
+  /* Name ring animation */
+  .name-glow {
+    position: relative;
+    display: inline-block;
+  }
+  .name-glow::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 12px;
+    background: radial-gradient(ellipse, rgba(255,157,226,0.15), transparent 70%);
+    animation: glowPulse 2.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.5; transform: scale(0.98); }
+    50% { opacity: 1; transform: scale(1.02); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Glowing orbs -->
+<div class="orb" style="width:500px;height:500px;background:#9333ea;top:-100px;left:-100px;animation-duration:8s;"></div>
+<div class="orb" style="width:400px;height:400px;background:#ec4899;bottom:-100px;right:-100px;animation-duration:11s;animation-delay:-4s;"></div>
+<div class="orb" style="width:300px;height:300px;background:#f59e0b;top:40%;left:50%;animation-duration:7s;animation-delay:-2s;"></div>
+
+<!-- Confetti -->
+<div class="confetti-container" id="confetti"></div>
+
+<!-- Falling petals -->
+<div id="petals"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="crown">👑</div>
+  <p class="birthday-tag">✦ Today is extra special ✦</p>
+  <div class="name-glow">
+    <h1 class="main-name">Happy Birthday</h1>
+  </div>
+  <h2 class="sub-name">Ayushi Raj Bhaskar</h2>
+  <div class="divider"></div>
+  <p class="wish-text">
+    On this magical day, the universe smiles for you. May your birthday be as radiant, 
+    as wonderful, and as incredibly special as you are. 
+    Here's to a life full of joy, love, and everything beautiful. 🌸
+  </p>
+</section>
+
+<!-- WISH CARDS -->
+<section class="cards-section">
+  <div class="wish-card">
+    <span class="card-emoji">🌟</span>
+    <p class="card-title">May you shine</p>
+    <p class="card-text">Like a thousand stars lighting up the night sky, let your brilliance inspire everyone around you.</p>
+  </div>
+  <div class="wish-card">
+    <span class="card-emoji">🌸</span>
+    <p class="card-title">Bloom in joy</p>
+    <p class="card-text">May every single day bring fresh happiness, new beginnings, and the sweetest memories to cherish.</p>
+  </div>
+  <div class="wish-card">
+    <span class="card-emoji">💫</span>
+    <p class="card-title">Dream big</p>
+    <p class="card-text">May this year open doors to your wildest dreams and bring every beautiful wish of yours to life.</p>
+  </div>
+</section>
+
+<!-- CAKE -->
+<section class="cake-section">
+  <svg class="cake-svg" width="220" height="200" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Plate shadow -->
+    <ellipse cx="110" cy="190" rx="90" ry="8" fill="rgba(0,0,0,0.25)"/>
+    <!-- Cake bottom tier -->
+    <rect x="30" y="120" width="160" height="60" rx="12" fill="#e879a0"/>
+    <rect x="30" y="120" width="160" height="18" rx="6" fill="#f39fc2"/>
+    <!-- Cake top tier -->
+    <rect x="55" y="68" width="110" height="55" rx="10" fill="#c026d3"/>
+    <rect x="55" y="68" width="110" height="16" rx="6" fill="#e879f0"/>
+    <!-- Frosting drips bottom -->
+    <path d="M55 130 Q65 145 75 130 Q85 145 95 130 Q105 145 115 130 Q125 145 135 130 Q145 145 155 130 Q165 145 175 130" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- Frosting drips top -->
+    <path d="M70 78 Q78 92 86 78 Q94 92 102 78 Q110 92 118 78 Q126 92 134 78 Q142 92 150 78" stroke="#f0abfc" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- Decorations bottom tier -->
+    <circle cx="60" cy="152" r="5" fill="#fde68a"/>
+    <circle cx="85" cy="155" r="4" fill="#a5f3fc"/>
+    <circle cx="110" cy="150" r="5" fill="#fde68a"/>
+    <circle cx="135" cy="154" r="4" fill="#a5f3fc"/>
+    <circle cx="160" cy="151" r="5" fill="#fde68a"/>
+    <!-- Candles -->
+    <rect x="80" y="36" width="10" height="35" rx="5" fill="#fbbf24"/>
+    <rect x="105" y="28" width="10" height="43" rx="5" fill="#f472b6"/>
+    <rect x="130" y="36" width="10" height="35" rx="5" fill="#60a5fa"/>
+    <!-- Flames -->
+    <ellipse cx="85" cy="31" rx="6" ry="10" fill="#fde68a" opacity="0.9"/>
+    <ellipse cx="85" cy="30" rx="4" ry="7" fill="#fbbf24"/>
+    <ellipse cx="85" cy="29" rx="2" ry="4" fill="white"/>
+    <ellipse cx="110" cy="23" rx="6" ry="10" fill="#fde68a" opacity="0.9"/>
+    <ellipse cx="110" cy="22" rx="4" ry="7" fill="#fbbf24"/>
+    <ellipse cx="110" cy="21" rx="2" ry="4" fill="white"/>
+    <ellipse cx="135" cy="31" rx="6" ry="10" fill="#fde68a" opacity="0.9"/>
+    <ellipse cx="135" cy="30" rx="4" ry="7" fill="#fbbf24"/>
+    <ellipse cx="135" cy="29" rx="2" ry="4" fill="white"/>
+    <!-- Sparkles -->
+    <text x="20" y="50" font-size="18" opacity="0.8">✨</text>
+    <text x="180" y="60" font-size="18" opacity="0.8">✨</text>
+    <text x="15" y="100" font-size="14" opacity="0.6">⭐</text>
+    <text x="190" y="110" font-size="14" opacity="0.6">⭐</text>
+  </svg>
+
+  <p class="ribbon-msg">"Make a wish, Ayushi — you deserve it all!" 🎂</p>
+</section>
+
+<!-- Footer -->
+<div class="footer">
+  Made with <span class="heart-pulse">♥</span> especially for Ayushi Raj Bhaskar &nbsp;·&nbsp; June 28, 2026
+</div>
+
+<script>
+// Generate stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    top:${Math.random()*100}%;
+    left:${Math.random()*100}%;
+    --dur:${2+Math.random()*4}s;
+    --delay:-${Math.random()*5}s;
+  `;
+  starsEl.appendChild(s);
+}
+
+// Generate falling petals
+const petalsEl = document.getElementById('petals');
+const petalColors = ['#ff9de2','#c4b5fd','#fde68a','#f9a8d4','#a5f3fc'];
+for (let i = 0; i < 20; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.cssText = `
+    left:${Math.random()*100}%;
+    background:${petalColors[Math.floor(Math.random()*petalColors.length)]};
+    width:${6+Math.random()*8}px;
+    height:${6+Math.random()*8}px;
+    animation-duration:${6+Math.random()*8}s;
+    animation-delay:-${Math.random()*12}s;
+    opacity:0.7;
+    z-index:1;
+    position:fixed;
+    pointer-events:none;
+    border-radius:50% 0 50% 0;
+  `;
+  document.body.appendChild(p);
+}
+
+// Confetti burst on load
+function launchConfetti() {
+  const container = document.getElementById('confetti');
+  const colors = ['#ff9de2','#ffcf77','#c4b5fd','#60a5fa','#34d399','#f472b6','#fb923c'];
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const left = Math.random() * 100;
+    const dur = 2.5 + Math.random() * 3;
+    const delay = Math.random() * 2;
+    const size = 6 + Math.random() * 8;
+    c.style.cssText = `
+      left:${left}%;
+      background:${color};
+      width:${size}px; height:${size}px;
+      animation-duration:${dur}s;
+      animation-delay:${delay}s;
+      border-radius:${Math.random() > 0.5 ? '50%' : '2px'};
+      transform: rotate(${Math.random()*360}deg);
+    `;
+    container.appendChild(c);
+    setTimeout(() => c.remove(), (dur + delay + 0.5) * 1000);
+  }
+}
+
+// Launch confetti after hero fades in
+setTimeout(launchConfetti, 1200);
+setTimeout(launchConfetti, 3500);
+</script>
+</body>
+</html>
